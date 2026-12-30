@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NAM CÁ SẤU — HỒ SƠ MẬT TỐI CAO</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #050505;
+            color: #eee;
+            font-family: "Inter", sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* =========================
+           BACKGROUND
+        ========================= */
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 50% 20%, rgba(120, 0, 0, .18), transparent 35%),
+                linear-gradient(rgba(255,255,255,.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255,255,255,.015) 1px, transparent 1px);
+            background-size: auto, 60px 60px, 60px 60px;
+            z-index: -2;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(
+                ellipse at center,
+                transparent 35%,
+                rgba(0,0,0,.8) 100%
+            );
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* =========================
+           NAVBAR
+        ========================= */
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 75px;
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            padding: 0 7%;
+
+            background: rgba(0,0,0,.72);
+            backdrop-filter: blur(12px);
+
+            border-bottom: 1px solid rgba(180,0,0,.3);
+
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: "Cinzel", serif;
+            font-size: 25px;
+            font-weight: 800;
+            color: #b80000;
+            letter-spacing: 4px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: #aaa;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #d00000;
+        }
+
+        /* =========================
+           HERO
+        ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+            padding: 120px 20px 80px;
+
+            position: relative;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+
+            background: rgba(130,0,0,.15);
+            filter: blur(100px);
+
+            z-index: -1;
+        }
+
+        .classified {
+            color: #b90000;
+            font-size: 12px;
+            letter-spacing: 6px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-family: "Cinzel", serif;
+            font-size: clamp(55px, 10vw, 125px);
+            line-height: .95;
+            letter-spacing: 8px;
+
+            color: #eee;
+
+            text-shadow:
+                0 0 25px rgba(180,0,0,.25);
+        }
+
+        .hero h1 span {
+            color: #a90000;
+        }
+
+        .hero-subtitle {
+            max-width: 800px;
+            margin: 35px auto 0;
+
+            color: #999;
+            line-height: 1.8;
+            font-size: 15px;
+        }
+
+        .hero-button {
+            display: inline-block;
+
+            margin-top: 45px;
+            padding: 15px 35px;
+
+            color: #eee;
+            text-decoration: none;
+
+            border: 1px solid #7d0000;
+
+            font-size: 12px;
+            letter-spacing: 3px;
+
+            transition: .35s;
+        }
+
+        .hero-button:hover {
+            background: #870000;
+            box-shadow: 0 0 30px rgba(150,0,0,.4);
+        }
+
+        /* =========================
+           SECTION
+        ========================= */
+
+        section {
+            padding: 120px 8%;
+            position: relative;
+        }
+
+        .section-label {
+            color: #8d0000;
+            font-size: 11px;
+            letter-spacing: 5px;
+            margin-bottom: 15px;
+        }
+
+        .section-title {
+            font-family: "Cinzel", serif;
+            font-size: clamp(30px, 5vw, 55px);
+            letter-spacing: 3px;
+            margin-bottom: 55px;
+        }
+
+        /* =========================
+           PROFILE
+        ========================= */
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 70px;
+            align-items: center;
+        }
+
+        .profile-text p {
+            color: #aaa;
+            line-height: 1.9;
+            margin-bottom: 25px;
+        }
+
+        .profile-name {
+            font-family: "Cinzel", serif;
+            font-size: 38px;
+            color: #eee;
+            margin-bottom: 20px;
+        }
+
+        .quote {
+            margin-top: 35px;
+            padding-left: 25px;
+            border-left: 2px solid #9d0000;
+
+            color: #ccc;
+            font-family: "Cinzel", serif;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 15px;
+        }
+
+        .stat {
+            padding: 35px 15px;
+            text-align: center;
+
+            background: rgba(255,255,255,.025);
+            border: 1px solid rgba(255,255,255,.07);
+
+            transition: .3s;
+        }
+
+        .stat:hover {
+            border-color: #700000;
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-family: "Cinzel", serif;
+            font-size: 35px;
+            color: #a90000;
+        }
+
+        .stat-label {
+            margin-top: 10px;
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* =========================
+           EMPIRE
+        ========================= */
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 25px;
+        }
+
+        .card {
+            padding: 45px 30px;
+            background: linear-gradient(
+                145deg,
+                rgba(255,255,255,.04),
+                rgba(255,255,255,.01)
+            );
+
+            border: 1px solid rgba(255,255,255,.07);
+
+            transition: .4s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: #800000;
+            box-shadow: 0 20px 60px rgba(100,0,0,.15);
+        }
+
+        .card-number {
+            color: #700000;
+            font-family: "Cinzel", serif;
+            font-size: 14px;
+        }
+
+        .card h3 {
+            margin: 25px 0 15px;
+
+            font-family: "Cinzel", serif;
+            font-size: 24px;
+        }
+
+        .card p {
+            color: #888;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        /* =========================
+           CLASSIFIED FILE
+        ========================= */
+
+        .classified-section {
+            background:
+                linear-gradient(
+                    90deg,
+                    rgba(90,0,0,.12),
+                    transparent,
+                    rgba(90,0,0,.12)
+                );
+        }
+
+        .classified-box {
+            max-width: 1000px;
+            margin: auto;
+
+            padding: 60px;
+
+            border: 1px solid rgba(150,0,0,.35);
+
+            background: rgba(10,10,10,.75);
+
+            position: relative;
+        }
+
+        .classified-stamp {
+            position: absolute;
+            top: 25px;
+            right: 30px;
+
+            color: #7d0000;
+            border: 2px solid #7d0000;
+
+            padding: 8px 14px;
+
+            font-size: 10px;
+            letter-spacing: 3px;
+
+            transform: rotate(-7deg);
+        }
+
+        .file-header {
+            color: #777;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 35px;
+        }
+
+        .file-title {
+            font-family: "Cinzel", serif;
+            font-size: 38px;
+            margin-bottom: 30px;
+        }
+
+        .file-text {
+            color: #999;
+            line-height: 2;
+        }
+
+        .file-text strong {
+            color: #ddd;
+        }
+
+        .warning {
+            margin-top: 40px;
+            padding: 20px;
+
+            background: rgba(120,0,0,.08);
+            border-left: 2px solid #8d0000;
+
+            color: #bbb;
+            font-family: "Cinzel", serif;
+            font-style: italic;
+            line-height: 1.7;
+        }
+
+        /* =========================
+           TIMELINE
+        ========================= */
+
+        .timeline {
+            max-width: 900px;
+            margin: auto;
+            position: relative;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+
+            left: 20px;
+            top: 0;
+            bottom: 0;
+
+            width: 1px;
+            background: #430000;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 70px;
+            margin-bottom: 55px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+
+            left: 11px;
+            top: 5px;
+
+            width: 19px;
+            height: 19px;
+
+            border: 2px solid #850000;
+            border-radius: 50%;
+
+            background: #050505;
+            box-shadow: 0 0 15px rgba(130,0,0,.4);
+        }
+
+        .timeline-year {
+            color: #850000;
+            font-size: 11px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .timeline-title {
+            font-family: "Cinzel", serif;
+            font-size: 25px;
+            margin-bottom: 12px;
+        }
+
+        .timeline-text {
+            color: #888;
+            line-height: 1.8;
+        }
+
+        /* =========================
+           FINAL QUOTE
+        ========================= */
+
+        .final {
+            min-height: 60vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            text-align: center;
+        }
+
+        .final h2 {
+            max-width: 900px;
+
+            font-family: "Cinzel", serif;
+            font-size: clamp(28px, 5vw, 55px);
+
+            line-height: 1.4;
+            font-weight: 500;
+        }
+
+        .final h2 span {
+            color: #a00000;
+        }
+
+        /* =========================
+           FOOTER
+        ========================= */
+
+        footer {
+            padding: 35px 20px;
+
+            text-align: center;
+
+            border-top: 1px solid rgba(255,255,255,.06);
+
+            color: #555;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        /* =========================
+           ANIMATION
+        ========================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity .8s ease, transform .8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* =========================
+           MOBILE
+        ========================= */
+
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 0 5%;
+            }
+
+            .nav-links {
+                gap: 15px;
+            }
+
+            .nav-links a {
+                font-size: 9px;
+            }
+
+            section {
+                padding: 90px 6%;
+            }
+
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cards {
+                grid-template-columns: 1fr;
+            }
+
+            .stats {
+                grid-template-columns: repeat(3,1fr);
+            }
+
+            .classified-box {
+                padding: 35px 25px;
+            }
+
+            .classified-stamp {
+                position: static;
+                display: inline-block;
+                margin-bottom: 25px;
+            }
+
+            .hero h1 {
+                letter-spacing: 3px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav>
+    <div class="logo">NC</div>
+
+    <ul class="nav-links">
+        <li><a href="#profile">HỒ SƠ</a></li>
+        <li><a href="#empire">ĐẾ CHẾ</a></li>
+        <li><a href="#classified">MẬT TỐI CAO</a></li>
+        <li><a href="#history">HUYỀN THOẠI</a></li>
+    </ul>
+</nav>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<header class="hero">
+
+    <div>
+
+        <div class="classified">
+            TOP SECRET // OMEGA
+        </div>
+
+        <h1>
+            NAM <span>CÁ SẤU</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Vũ Trần Phương Nam — cái tên gắn liền với quyền lực,
+            bản lĩnh và một danh tiếng được viết nên bởi những câu chuyện
+            không bao giờ được kể hết.
+        </p>
+
+        <a href="#profile" class="hero-button">
+            KHÁM PHÁ HỒ SƠ
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     PROFILE
+========================= -->
+
+<section id="profile">
+
+    <div class="section-label">
+        CLASSIFIED FILE 001
+    </div>
+
+    <h2 class="section-title">
+        HỒ SƠ ĐỐI TƯỢNG
+    </h2>
+
+    <div class="profile-grid reveal">
+
+        <div class="profile-text">
+
+            <div class="profile-name">
+                VŨ TRẦN PHƯƠNG NAM
+            </div>
+
+            <p>
+                Trong những tài liệu thuộc thế giới hư cấu này,
+                Nam Cá Sấu được mô tả như một nhân vật sở hữu
+                sức ảnh hưởng vượt xa những giới hạn thông thường.
+            </p>
+
+            <p>
+                Không cần xuất hiện quá nhiều, cái tên ấy vẫn đủ
+                để trở thành trung tâm của những câu chuyện quyền lực,
+                danh tiếng và những bí ẩn chưa bao giờ có lời giải cuối cùng.
+            </p>
+
+            <div class="quote">
+                “Quyền lực thật sự không cần phải lên tiếng.”
+            </div>
+
+        </div>
+
+
+        <div class="stats">
+
+            <div class="stat">
+                <div class="stat-number">NC</div>
+                <div class="stat-label">MẬT DANH</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-number">∞</div>
+                <div class="stat-label">ẢNH HƯỞNG</div>
+            </div>
+
+            <div class="stat">
+                <div class="stat-number">01</div>
+                <div class="stat-label">HỒ SƠ</div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     EMPIRE
+========================= -->
+
+<section id="empire">
+
+    <div class="section-label">
+        ARCHIVE 002
+    </div>
+
+    <h2 class="section-title">
+        BA TRỤ CỘT HUYỀN THOẠI
+    </h2>
+
+    <div class="cards reveal">
+
+        <div class="card">
+
+            <div class="card-number">
+                01
+            </div>
+
+            <h3>
+                DANH TIẾNG
+            </h3>
+
+            <p>
+                Một cái tên càng ít được nhắc đến,
+                đôi khi lại càng khiến người ta tò mò.
+                Nam Cá Sấu tồn tại trong truyền thuyết
+                bằng chính những câu chuyện chưa được xác nhận.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-number">
+                02
+            </div>
+
+            <h3>
+                BẢN LĨNH
+            </h3>
+
+            <p>
+                Không được đo bằng lời nói,
+                bản lĩnh được xây dựng qua những thời khắc
+                mà người khác lựa chọn quay lưng.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="card-number">
+                03
+            </div>
+
+            <h3>
+                LUẬT RIÊNG
+            </h3>
+
+            <p>
+                Một huyền thoại không cần đi theo khuôn mẫu.
+                Hắn tạo nên dấu ấn riêng và để thời gian
+                tự trả lời phần còn lại.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     CLASSIFIED FILE
+========================= -->
+
+<section id="classified" class="classified-section">
+
+    <div class="section-label">
+        OMEGA CLEARANCE
+    </div>
+
+    <h2 class="section-title">
+        HỒ SƠ MẬT TỐI CAO
+    </h2>
+
+    <div class="classified-box reveal">
+
+        <div class="classified-stamp">
+            TOP SECRET
+        </div>
+
+        <div class="file-header">
+            DOCUMENT ID: NC-001 // ACCESS: OMEGA
+        </div>
+
+        <div class="file-title">
+            NAM CÁ SẤU
+        </div>
+
+        <div class="file-text">
+
+            <p>
+                <strong>Danh tính:</strong>
+                Vũ Trần Phương Nam
+            </p>
+
+            <br>
+
+            <p>
+                <strong>Mật danh:</strong>
+                NAM CÁ SẤU
+            </p>
+
+            <br>
+
+            <p>
+                <strong>Tình trạng:</strong>
+                Không thể đánh giá.
+            </p>
+
+            <br>
+
+            <p>
+                Trong truyền thuyết, đây là cái tên từng xuất hiện
+                ở những nơi mà quyền lực, tham vọng và bí ẩn giao nhau.
+            </p>
+
+            <p>
+                Những tài liệu được đánh dấu tuyệt mật không đưa ra
+                một kết luận thống nhất về nhân vật này.
+                Chúng chỉ ghi nhận một điều:
+                ảnh hưởng của cái tên Nam Cá Sấu lớn hơn rất nhiều
+                so với những gì một hồ sơ thông thường có thể giải thích.
+            </p>
+
+        </div>
+
+        <div class="warning">
+
+            “Có những cái tên được lưu trong hồ sơ.
+            Và có những cái tên khiến người ta phải đóng hồ sơ lại.”
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     HISTORY
+========================= -->
+
+<section id="history">
+
+    <div class="section-label">
+        ARCHIVE 003
+    </div>
+
+    <h2 class="section-title">
+        NHỮNG TRANG HUYỀN THOẠI
+    </h2>
+
+
+    <div class="timeline reveal">
+
+
+        <!-- ITEM 1 -->
+
+        <div class="timeline-item">
+
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-year">
+                GIAI ĐOẠN I
+            </div>
+
+            <div class="timeline-title">
+                SỰ XUẤT HIỆN
+            </div>
+
+            <div class="timeline-text">
+                Một cái tên bắt đầu xuất hiện trong những câu chuyện
+                được truyền đi từ người này sang người khác.
+                Không ai biết chính xác điểm bắt đầu,
+                nhưng tất cả đều nhớ cái tên ấy:
+                <strong>Nam Cá Sấu.</strong>
+            </div>
+
+        </div>
+
+
+        <!-- ITEM 2 -->
+
+        <div class="timeline-item">
+
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-year">
+                GIAI ĐOẠN II
+            </div>
+
+            <div class="timeline-title">
+                MỘT CHỐNG TRĂM
+            </div>
+
+            <div class="timeline-text">
+                Truyền thuyết kể rằng đã có thời điểm
+                một mình đối diện với cả trăm đối thủ.
+                Không ai biết đâu là sự thật,
+                đâu là phần được phóng đại qua năm tháng.
+                Nhưng chính sự mơ hồ ấy đã biến câu chuyện
+                thành một trong những chương nổi tiếng nhất
+                của huyền thoại Nam Cá Sấu.
+            </div>
+
+        </div>
+
+
+        <!-- ITEM 3 -->
+
+        <div class="timeline-item">
+
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-year">
+                GIAI ĐOẠN III
+            </div>
+
+            <div class="timeline-title">
+                THỜI KỲ HUYỀN THOẠI
+            </div>
+
+            <div class="timeline-text">
+                Một thế lực hư cấu được cho là đã lớn mạnh
+                đến mức khiến cả những trung tâm quyền lực lớn
+                cũng phải chú ý.
+
+                <br><br>
+
+                Các tài liệu truyền thuyết gọi đây là
+                <strong>“Thời kỳ Huyền Thoại”</strong> —
+                giai đoạn mà cái tên Nam Cá Sấu
+                không còn đơn thuần là một danh tính,
+                mà trở thành biểu tượng của quyền lực,
+                bí ẩn và sự bất khuất.
+            </div>
+
+        </div>
+
+
+        <!-- ITEM 4 -->
+
+        <div class="timeline-item">
+
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-year">
+                GIAI ĐOẠN IV
+            </div>
+
+            <div class="timeline-title">
+                HỒ SƠ KHÔNG CÓ HỒI KẾT
+            </div>
+
+            <div class="timeline-text">
+                Hồ sơ cuối cùng không ghi ngày kết thúc.
+
+                <br><br>
+
+                Chỉ còn một dòng được giữ lại:
+
+                <br><br>
+
+                <strong>
+                    “Đừng tìm cách hiểu Nam Cá Sấu.
+                    Có những huyền thoại càng điều tra,
+                    càng trở nên bí ẩn.”
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FINAL
+========================= -->
+
+<section class="final">
+
+    <div>
+
+        <div class="section-label">
+            END OF FILE
+        </div>
+
+        <h2>
+            Có những cái tên cần được giới thiệu.
+            <br>
+
+            Và cũng có những cái tên
+            <span>tự chúng đã trở thành huyền thoại.</span>
+        </h2>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    NAM CÁ SẤU —
+    VŨ TRẦN PHƯƠNG NAM —
+    THE LEGEND
+
+    <br><br>
+
+    FICTIONAL CHARACTER / CLASSIFIED ARCHIVE
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+    const revealElements =
+        document.querySelectorAll(".reveal");
+
+    const observer =
+        new IntersectionObserver(
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("active");
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.15
+            }
+        );
+
+
+    revealElements.forEach(element => {
+
+        observer.observe(element);
+
+    });
+
+</script>
+
+</body>
+</html>
